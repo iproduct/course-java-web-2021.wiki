@@ -15,7 +15,7 @@ All '''Users''' should have the following attributes:
 
 ''Users'' should be able log in the system, and to issue ''Invoices'' on behalf ''Supplier'' legal entities. The ''Administrators'' should be able to manage all user's data, except their passwords, and to specify the ''Suppliers'' available for specific ''User''. The IDs of all entities should be generated automatically and should NOT be changeable.
 
-'''Invoices''' are issued and received by business '''Contragents''' (''Customers'' and ''Suppliers'') with following common attributes:
+''Invoices'' are issued and received by business '''Contragents''' (''Customers'' and ''Suppliers'') with following common attributes:
 * ''id'' (generated automatically) - long number;
 * ''name'' - string 2 to 80 characters long - the name of the physical person or legal entity;
 * ''address'' - string 5 to 120 characters long;
@@ -38,6 +38,7 @@ The ''Suppliers'' should be chosen by the logged ''User'' once in the beginning 
 The ''Customers'' should be able to be registered in the system once, and after that to be easily selected by their '''idNumber''' or '''name''' in order to receive ''Invoices''. 
 
 The ''Users'' should be able to add new ''Products'' and issue invoices on behalf of selected ''Supplier''. 
+
 The '''Invoices''' should have the following structure:
 * ''id'' (generated automatically) - long number, in increasing sequence without missing documents;
 * ''supplier'' - the ''Supplier'' legal entity that is issuing the ''Invoice'';
