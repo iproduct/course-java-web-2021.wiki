@@ -1,6 +1,6 @@
 == Project Domain Description ==
 
-The main goal of the project is to implement a ''web application'' allowing the ''Users'' (''Customers'' and ''Administrators'') to register, and buy from a web-shop different types of ''goods'' online, and share their experience about bought ''Products'' using ''Comments''.
+The main goal of the project is to implement an ''e-Invoice web application'' allowing the ''Users'' to log in the system and to issue invoices for products sold by ''Seller'' companies to ''Customers'' (physical or legal entities).
 
 All '''Users''' should have the following attributes:
 * ''id'' (generated automatically) - long number;
@@ -13,6 +13,8 @@ All '''Users''' should have the following attributes:
 * ''created'' (generated automatically) - time stamp of the moment the user account was created;
 * ''modified'' (generated automatically) - time stamp of the moment the user account was last modified;
 
+''Users'' should be able log in the system, and to issue invoices on behalf ''Seller'' legal entities. The ''Administrators'' should be able to manage all user's data, except their passwords, and to specify the ''Sellers'' available for specific  'User''. The IDs of all entities should be generated automatically and should NOT be changeable;
+
 '''Invoices''' are issued and received by business '''Contragents''' with following common attributes:
 * ''id'' (generated automatically) - long number;
 * ''name'' - string 2 to 80 characters long - the name of the physical person or legal entity;
@@ -24,23 +26,15 @@ All '''Users''' should have the following attributes:
 * ''created'' (generated automatically) - time stamp of the moment the user account was created;
 * ''modified'' (generated automatically) - time stamp of the moment the user account was last modified;
 
+The '''Customer''' is a type of '''Contragent''' that can receive '''Invoices''' for purchased products, and should have following additional properties:
+* ''email'' - string between 6 and 80 characters long, a valid e-mail;
 
+The '''Seller''' is a type of '''Contragent''' that should be a legal entity, and can issue '''Invoices''' for products sold. It should have the following additional properties:
+* ''iban'' - string 22 characters long, containing only capital letters and digits;
+* ''bic'' - string 8 characters long, the bank identification code;
 
-
-
-
-Additionally, the '''Customers''' should have following attributes:
-* ''type'' - enumeration ''PERSON'', ''CORPORATE'';
-* ''ssnVat'' - SSN of the physical persons or, ID (VAT) number of the corporate customers, string 9 to 16 characters long;
-* ''address'' - the address of the ''Customer'', string 10 to 250 characters long;
-* ''orders'' - list of all ''Orders'' the ''Customer'' has already purchased;
-* ''comments'' - list of all ''Comments'' the ''Customer'' has shared;
-
-The '''Administrators''' should have in addition to the User's attributes, the following fields:
-* ''productsAdded'' - list of all ''Products'' the ''Administrator'' has added to the shop;
-
-
-The ''Customers'' should be able to manage their own personal data and change their passwords. The ''Administrators'' should be able to manage all user's data, except their passwords. The IDs of all entities should be generated automatically and should NOT be changeable;
+The ''Customers'' should be able to be registered in the system once, and after that to be easily selected by their '''idNumber''' or '''name''' in order to receive ''Invoices''.
+manage their own personal data and change their passwords. 
 
 The ''Administrators'' should be able to add new ''Products'' and fulfill or cancel ''Orders'' (by changing the ''Order'' status to  ''COMPLETED'' or ''CANCELED''). The '''Orders''' have the following structure:
 * ''id'' (generated automatically) - long number;
