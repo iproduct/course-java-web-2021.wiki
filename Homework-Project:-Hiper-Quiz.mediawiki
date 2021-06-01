@@ -65,6 +65,7 @@ Each '''Answer''' has the following structure:
 
 Each '''QuizResult''' has the following structure:
 * ''id'' (generated automatically) - long number;
+* ''userId'' - the ''id'' of the ''User'' taking the 'Quiz'';
 * ''quiz'' - reference to the ''Quiz'' taken;
 * ''score'' - integer number (sum of ''Answer'' scores for all answered questions);
 * ''created'' (generated automatically) - time stamp of the moment the entity was created;
