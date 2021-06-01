@@ -1,0 +1,20 @@
+== Problem Domain Description: Hiper Quiz ==
+
+
+=== Problem 1 - 02.06 ===
+
+# Create new Java project with IntelliJ for Hiper Quiz domain. 
+
+# Create domain (Entity, Model) classes as proposed in the section "Problem Domain Description: E-Shop" in a model package. You can change and improve the model classes as necessary.
+
+# Implement all Controller classes with input and validation logic for each model (entity) class you have implemented.
+
+# Add Create-Read-Update-Delete (CRUD) functionality for all entities and collections of them to the Controller classes. The methods should be implemented for: adding new instances, updating the instance state, deleting instance by id, finding all instances of the type, finding instance by id.
+
+# Add formatted reporting functionality for each collection of entites to the Controller class. The report should return as String all entities from given type, as a table - each on separate line. Use formatted String output.
+
+# Create MainDemo class demonstrating all of the above functionality implemented.
+
+----
+Copyright © 2003-2019 IPT - Intellectual Products & Technologies. All rights reserved.
+
