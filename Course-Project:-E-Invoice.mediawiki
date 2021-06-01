@@ -13,14 +13,15 @@ All '''Users''' should have the following attributes:
 * ''created'' (generated automatically) - time stamp of the moment the user account was created;
 * ''modified'' (generated automatically) - time stamp of the moment the user account was last modified;
 
-''Users'' should be able log in the system, and to issue invoices on behalf ''Seller'' legal entities. The ''Administrators'' should be able to manage all user's data, except their passwords, and to specify the ''Sellers'' available for specific  'User''. The IDs of all entities should be generated automatically and should NOT be changeable;
+''Users'' should be able log in the system, and to issue ''Invoices'' on behalf ''Supplier'' legal entities. The ''Administrators'' should be able to manage all user's data, except their passwords, and to specify the ''Suppliers'' available for specific ''User''. The IDs of all entities should be generated automatically and should NOT be changeable.
 
-'''Invoices''' are issued and received by business '''Contragents''' with following common attributes:
+'''Invoices''' are issued and received by business '''Contragents''' (''Customers'' and ''Suppliers'') with following common attributes:
 * ''id'' (generated automatically) - long number;
 * ''name'' - string 2 to 80 characters long - the name of the physical person or legal entity;
 * ''address'' - string 5 to 120 characters long;
 * ''idNumber'' - string 9 to 15 digits, representing SSN for physical persons, EIK number for legal entities;
 * ''countryCode'' - should be provided only if the '''Contragent''' is a legal entity, and is VAT registered in the specific country;
+* ''vatRegistered'' - boolean, readonly;
 * ''phone'' - string 2 to 20 characters long, should contain only digits, white-spaces, '(', ')' and '+';
 * ''corporate'' - boolean value;
 * ''created'' (generated automatically) - time stamp of the moment the user account was created;
@@ -29,32 +30,35 @@ All '''Users''' should have the following attributes:
 The '''Customer''' is a type of '''Contragent''' that can receive '''Invoices''' for purchased products, and should have following additional properties:
 * ''email'' - string between 6 and 80 characters long, a valid e-mail;
 
-The '''Seller''' is a type of '''Contragent''' that should be a legal entity, and can issue '''Invoices''' for products sold. It should have the following additional properties:
+The '''Supplier''' is a type of '''Contragent''' that should be a legal entity, and can issue '''Invoices''' for products sold, should have the following additional properties:
 * ''iban'' - string 22 characters long, containing only capital letters and digits;
 * ''bic'' - string 8 characters long, the bank identification code;
 
-The ''Customers'' should be able to be registered in the system once, and after that to be easily selected by their '''idNumber''' or '''name''' in order to receive ''Invoices''.
-manage their own personal data and change their passwords. 
+The ''Suppliers'' should be chosen by the logged ''User'' once in the beginning of the ''User's'' session with the system.
+The ''Customers'' should be able to be registered in the system once, and after that to be easily selected by their '''idNumber''' or '''name''' in order to receive ''Invoices''. 
 
-The ''Administrators'' should be able to add new ''Products'' and fulfill or cancel ''Orders'' (by changing the ''Order'' status to  ''COMPLETED'' or ''CANCELED''). The '''Orders''' have the following structure:
-* ''id'' (generated automatically) - long number;
-* ''customer'' - the ''Customer'' that has placed the ''Order'';
-* ''closingDate'' - date of ''Order'' closing (completion or cancellation);
-* ''orderLines'' - list of all ''OrderLines'' included in the ''Order'', read further for details;
-* ''description'' (optional) - string 10 - 500 characters long allowing the ''Customer'' to add further instructions about the ''Order'' fulfillment;
+The ''Users'' should be able to add new ''Products'' and issue invoices on behalf of selected ''Supplier''. 
+The '''Invoices''' should have the following structure:
+* ''id'' (generated automatically) - long number, in increasing sequence without missing documents;
+* ''supplier'' - the ''Supplier'' legal entity that is issuing the ''Invoice'';
+* ''customer'' - the ''Customer'' that is receiving the ''Invoice'';
+* ''date'' - date of ''Invoice'';
+* ''positions'' - list of all ''InvoiceLine'' positions included in the ''Invoice'', read further for details;
+* ''totalWithoutVat'' - read only property to be calculated as sum of position costs without VAT;
+* ''vat'' - read only property to be calculated as fixed VAT coefficient from ''totalWithoutVat'';
+* ''total'' - read only property to be calculated as sum of ''totalWithoutVat'' and ''vat'' properties;
+* ''description'' (optional) - string up to 255 characters long allowing further elaboration about the invoicing details;
 * ''created'' (generated automatically) - time stamp of the moment the entity was created;
 * ''modified'' (generated automatically) - time stamp of the moment the entity was last modified;
 
-
-Each '''OrderLine''' should have the following attributes:
+Each '''InvoiceLine''' (position) should have the following attributes:
 * ''id'' (generated automatically) - long number;
-* ''order'' - the ''Order'' this ''OrderLine'' belongs to;
+* ''invoiceId'' - the ''Invoice'' this ''InvoiceLine'' belongs to;
 * ''product'' - the ''Product'' ordered;
 * ''quantity'' - real number, the quantity of the ''Product'' purchased;
 * ''price'' (optional) - real number with double precision, should be taken from ''Product'' entity, if missing;
 * ''created'' (generated automatically) - time stamp of the moment the entity was created;
 * ''modified'' (generated automatically) - time stamp of the moment the entity was last modified;
-
 
 Each '''Product''' should have the following attributes:
 * ''id'' (generated automatically) - long number;
@@ -64,14 +68,10 @@ Each '''Product''' should have the following attributes:
 * ''isPromoted'' - boolean, ''true'' if product is currently in promotion campaign, false by default; 
 * ''promotionPercentage'' (optional) - real number with double precision, the percentage of promotion price discount;
 * ''unit'' - enumeration of ''PCS'' (pieces), ''KG'' (kilograms), ''M'' (meters), ''L'' (liters), ''PCS'' by default;
-* ''tags'' - string including comma separated tags, allowing to find the ''Products'' by quick search;
-* ''comments'' (optional) - list of ''Customer'' comments about the ''Product'';
 * ''created'' (generated automatically) - time stamp of the moment the entity was created;
 * ''modified'' (generated automatically) - time stamp of the moment the entity was last modified;
 
-In addition to the above described functionality, the web application should allow to ''manage (add, browse, view, edit, and delete)'' different types of ''Users'', ''Orders'', ''OrderLines'' and ''Products'', according to the privileges (role) of the logged-in ''User'', as described above. All input data should be validated according to the above specified requirements. For further questions and clarification - please ask the instructor.
-
-
+In addition to the above described functionality, the application should allow to ''manage (add, browse, view, edit, and delete)'' different types of ''Users'' (for ADMINs only), ''Customers'', ''Suppliers'', ''Invoices'', ''InvoiceLines'' and ''Products'', according to the privileges (role) of the logged-in ''User'', as described above. All input data should be validated according to the above specified requirements. For further questions and clarification - please ask the instructor.
 
 
 ----
