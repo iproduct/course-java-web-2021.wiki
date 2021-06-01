@@ -1,0 +1,21 @@
+== Problem 1 - 02.06 ==
+
+# Create new Java project with IntelliJ for Hiper Quiz domain. 
+
+# Create all domain (Entity, Model) classes as proposed in the section "Homework Project: Hiper Quiz" in a model package. You can change and improve the model classes as necessary.
+
+# Implement a UserRepository class providing CRUD functionality for User entities (in memory implementation using appropriate collections/maps). 
+
+# Implement a QuizRepository class providing CRUD functionality for Quiz entities, including Questions and Answers (in memory implementation using appropriate collections/maps).
+
+# Implement a QuizResultRepository class providing CRUD functionality for QuizResult entities (in memory implementation using appropriate collections/maps).
+
+The methods that should be implemented for each repository include: adding new instances, updating the instance state, deleting instance by id, finding all instances of the type, finding instance by id.
+
+# Add formatted reporting functionality for the entities managed by each repository (domain aggregates in terms of DDD). The report should return as String all entities from given type, as a table - each on separate line. Use formatted String output.
+
+# Create MainDemo class adding sample data in the repositories and demonstrating all of the above implemented functionality.
+
+----
+Copyright © 2003-2019 IPT - Intellectual Products & Technologies. All rights reserved.
+
