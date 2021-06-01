@@ -2,19 +2,38 @@
 
 The main goal of the project is to implement a ''web application'' allowing the ''Users'' (''Customers'' and ''Administrators'') to register, and buy from a web-shop different types of ''goods'' online, and share their experience about bought ''Products'' using ''Comments''.
 
-All '''Users''' should have following common attributes:
+All '''Users''' should have the following attributes:
 * ''id'' (generated automatically) - long number;
-* ''name'' - string 2 to 50 characters long;
-* ''email'' - should be valid email address, unique within the system, cannot be changed;
-* ''username'' - string 2 to 15 characters long - word characters only, unique within the system, cannot be changed;
+* ''firstName'' - string 2 to 20 characters long;
+* ''lastName'' - string 2 to 20 characters long;
+* ''username'' - 2 to 15 characters long - word characters only, unique within the system, cannot be changed;
 * ''password'' - string 8 to 15 characters long, at least one digit, one capital letter, and one sign different than letter or digit, NOT sent back to the ''User'' clients for security reasons;
-* ''gender'' - ''MALE'' / ''FEMALE'' enumeration;
-* ''role'' - ''CUSTOMER'' or ''ADMIN'' enumeration, ''CUSTOMER'' by default, editable only by ''Administrators'';
-* ''picture'' of the user (optional)- valid URL, if missing should ne substituted with an avatar according to the gender;
-* ''status'' - validity status of the user account (''ACTIVE'', ''CHANGE_PASSWORD'' - should change password on login, ''SUSPENDED'', or ''DEACTIVATED''), accessible and editable only by ''Administrators'';
-* ''metadata'' (optional) - string up to 512 characters long, accessible and editable only by ''Administrators'';
+* ''role'' - ''USER'' or ''ADMIN'' enumeration, ''USER'' by default, editable only by ''Administrators'';
+* ''active'' - validity status of the user account ''true'' by default;
 * ''created'' (generated automatically) - time stamp of the moment the user account was created;
 * ''modified'' (generated automatically) - time stamp of the moment the user account was last modified;
+
+Invoices are issued and received by business '''Contragents''' with following common attributes:
+* ''id'' (generated automatically) - long number;
+* ''name'' - string 2 to 80 characters long;
+* ''address'' - string 5 to 120 characters long;
+* ''username'' - 2 to 15 characters long - word characters only, unique within the system, cannot be changed;
+* ''idNumber'' - string 9 to 15 digits, representing SSN for physical persons, EIK number for legal entities (business organizations);
+* ''countryCode'' - should be provided only if legal entity isfor supply country code if legal entity is VAT registered;
+* ''active'' - validity status of the user account ''true'' by default;
+* ''created'' (generated automatically) - time stamp of the moment the user account was created;
+* ''modified'' (generated automatically) - time stamp of the moment the user account was last modified;
+name;
+    private String address;
+    private String idNumber;
+    private String countryCode; //supply country code if legal entity is VAT registered
+    private String phone;
+    private boolean corporate = true;
+
+
+
+
+
 
 Additionally, the '''Customers''' should have following attributes:
 * ''type'' - enumeration ''PERSON'', ''CORPORATE'';
