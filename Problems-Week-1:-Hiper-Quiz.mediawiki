@@ -20,7 +20,7 @@
 
 # Implement interactive console-based '''Main Menu''' using ''Command design pattern'' allowing to choose and execute different CRUD operations for all top level entities (domain aggregates), as well as printing the reports with entities data. 
 
-# Implement '''LoginCommand''' allowing the user to login by entering ''username'' and ''password'' and add it to the '''Main Menu''' options.
+# Implement '''LoginCommand''' allowing the user to login by entering ''username'' and ''password'' and add it to the ''Main Menu'' options.
 
 # Implement '''PlayQuizCommand''' allowing the logged user to the choose a ''Quiz'' and to play it, recording the result as ''QuizResult'' instance for the logged user. Add it to the ''Main Menu'' options.
 
