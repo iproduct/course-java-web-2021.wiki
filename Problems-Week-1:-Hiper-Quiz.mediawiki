@@ -18,7 +18,7 @@
 
 # Implement utility class '''InputUtils''' with static methods allowing interactive input with validation of all entity objects: ''Quiz'' with ''Questions'' and ''Answers'', ''QuizResult'', and ''User''. The validation should be interactive - the user should be asked until he/she inputs a valid value for each field.
 
-# Implement interactive console-based '''Main Menu''' using ''Command design pattern'' allowing to choose and execute different CRUD operations for all top level entities (domain aggregates), as well as printing the reports with entities data. 
+# Implement interactive console-based '''Main Menu''' using ''Command design pattern''[https://en.wikipedia.org/wiki/Command_pattern] allowing to choose and execute different CRUD operations for all top level entities (domain aggregates), as well as printing the reports with entities data. 
 
 # Implement '''LoginCommand''' allowing the user to login by entering ''username'' and ''password'' and add it to the ''Main Menu'' options.
 
