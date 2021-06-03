@@ -16,7 +16,7 @@
 
 == Problem 1 - 02.06 ==
 
-# Implement utility class '''InputUtils''' with static methods allowing interactive input with validation of all entity objects: ''Quiz'' with ''Questions'' and ''Answers'', ''QuizResult'', and ''User''. The validation should be interactive - the user should be asked until inputs valid value for each field.
+# Implement utility class '''InputUtils''' with static methods allowing interactive input with validation of all entity objects: ''Quiz'' with ''Questions'' and ''Answers'', ''QuizResult'', and ''User''. The validation should be interactive - the user should be asked until he/she inputs a valid value for each field.
 
 # Implement interactive console-based '''MainMenu''' using ''Command design pattern'' allowing to choose and execute different CRUD operations for all top level entities (domain aggregates), as well as printing the reports with entities data. 
 
