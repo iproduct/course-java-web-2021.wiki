@@ -1,0 +1,38 @@
+== Problem 1 - 02.06 ==
+
+# Create new Java project with IntelliJ for Hiper Quiz domain. 
+
+# Create all domain (Entity, Model) classes as proposed in the section "Homework Project: Hiper Quiz" in a model package. You can change and improve the model classes as necessary.
+
+# Implement a UserRepository class providing CRUD functionality for User entities (in memory implementation using appropriate collections/maps). The methods that should be implemented for each repository include: adding new instances, updating the instance state, deleting instance by id, finding all instances of the type, finding instance by id.
+
+# Implement a QuizRepository class providing CRUD functionality for Quiz entities, including Questions and Answers (in memory implementation using appropriate collections/maps).
+
+# Implement a QuizResultRepository class providing CRUD functionality for QuizResult entities (in memory implementation using appropriate collections/maps). 
+
+# Add formatted reporting functionality for the entities managed by each repository (domain aggregates in terms of DDD). The report should return as String all entities from given type, as a table - each on separate line. Use formatted String output.
+
+# Create MainDemo class adding sample data in the repositories and demonstrating all of the above implemented functionality, including formatted reporting.
+
+== Problem 2 - 03.06 ==
+
+# Implement utility class '''InputUtils''' with static methods allowing interactive input with validation of all entity objects: ''Quiz'' with ''Questions'' and ''Answers'', ''QuizResult'', and ''User''. The validation should be interactive - the user should be asked until he/she inputs a valid value for each field.
+
+# Implement interactive console-based '''Main Menu''' using [https://en.wikipedia.org/wiki/Command_pattern ''Command design pattern''] allowing to choose and execute different CRUD operations for all top level entities (domain aggregates), as well as printing the reports with entities data. 
+
+# Implement '''LoginCommand''' allowing the user to login by entering ''username'' and ''password'' and add it to the ''Main Menu'' options.
+
+# Implement '''PlayQuizCommand''' allowing the logged user to the choose a ''Quiz'' and to play it, recording the result as ''QuizResult'' instance for the logged user. Add it to the ''Main Menu'' options.
+
+# Implement '''ShowDashboardCommand''' allowing to print a table with top ten players (sorted by ''overallScore''). 
+
+
+== Problem 3 - 04.06 ==
+
+# Implement Unit tests for Hyper Quiz ''Repository'' and ''Controller'' classes (which encapsulate the business logic of the application).
+
+# Implement a light-weight persistence of all Hyper Quiz entity data using Java object serialization/deserialization (Serializable/Externalizable and ''ObjectInputStream'' and ''ObjectOutputStream'' classes). The entity data should be deserialized automatically by your program when starting it and serialized when finishing the session with program. Additionally add options and commands to Main Menu for loading and saving data to binary file.
+
+----
+Copyright © 2003-2019 IPT - Intellectual Products & Technologies. All rights reserved.
+
