@@ -1,8 +1,8 @@
-== Problem 5 - 10.06 ==
+== Problem 5 - 15.06 ==
 
-# Create new ''GitHub'' repository for your ''HiperQuiz'' project implementation, commit your code to the local Git repository, and push commited changes to remote GitHub repository. 
+# Annotate all entity classes in your ''HiperQuiz'' project implementation with appropriate JPA and Bean Validation annotations.
 
-# Create the MySQL database schema for all ''HiperQuiz'' entities. Specify referential integrity constraints (''foreign keys'') and ''indexes'' for the created tables.
+# Create the JPA implementation of UserRepository interface implementing CRUD functionality for User entities and demonstrate the correct working of all methods.
 
 ----
 Copyright © 2003-2019 IPT - Intellectual Products & Technologies. All rights reserved.
