@@ -6,7 +6,7 @@
 
 == Problem 6 - 17.06: REST API for Users ==
 
-We want to develop a simple REST/JSON API for users (id, username, email, password, gender, role, pictureUrl, description, metadata, created, modified)  service with MySQL and JPA with Create-Read-Update-Delete  functionality.  
+We want to develop a REST/JSON API to manage HyperQiuz users  (id, username, email, password, gender, role, pictureUrl, description, metadata, created, modified)  service with MySQL and JPA with Create-Read-Update-Delete  functionality.  
 
 # Implement a collection level resource: /api/users, serving  collection GET (GET all users) and POST requests. In response of a POST request the REST endpoint should return HTTP status: 201 Created with a Location header containing the individual level resource URI of newly created resource – Eg.:   /api/users/16, if new resource has ID=16. 
 # Implement individual level resource: /api/users/{userId}, serving read (GET), update (PUT) and delete (DELETE) requests.
