@@ -14,7 +14,7 @@ We want to develop a REST/JSON API to manage HyperQiuz users  (id, username, ema
 
 == Problem 7 - 18.06: REST API for All Domain Aggregates ==
 
-Implement REST/JSON API to manage all ''HyperQiuz'' domain aggregates: '''Users''', '''Quizzes''' (incl. ''Questions'' and ''Answers''), '''QuizResults''' service with MySQL and JPA with Create-Read-Update-Delete  functionality.  
+Implement REST/JSON API to manage all ''HyperQiuz'' domain aggregates: '''Users''', '''Quizzes''' (incl. ''Questions'' and ''Answers''), '''QuizResults''' with MySQL and JPA with Create-Read-Update-Delete  functionality.  
 
 # Implement correct relationships between entities using JPA annotations, and JPA CRUD Repositories managing the lifecycle of domain aggregates.
 
